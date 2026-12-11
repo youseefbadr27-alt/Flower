@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Rose, Every Language — For Rina 🖤💎</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: radial-gradient(circle at center, #14050b 0%, #050204 100%);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Subtle Starry Particles */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: #ff6b9d;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+  }
+
+  /* Lock Screen */
+  .lock-card {
+    position: relative;
+    z-index: 5;
+    width: 90%;
+    max-width: 410px;
+    background: rgba(25, 10, 18, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255, 105, 155, 0.35);
+    border-radius: 28px;
+    padding: 36px 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 42, 109, 0.22);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .lock-icon {
+    font-size: 46px;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: pulseGlow 2.5s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 77, 136, 0.4)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(255, 77, 136, 0.85)); }
+  }
+
+  .title-script {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 30px;
+    color: #ff7aa8;
+    text-shadow: 0 0 14px rgba(255, 77, 136, 0.6);
+    margin-bottom: 8px;
+  }
+
+  .lock-sub {
+    font-size: 14.5px;
+    color: #f3c6d8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .pass-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 105, 155, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+    direction: ltr;
+    outline: none;
+    margin-bottom: 12px;
+    transition: 0.3s;
+  }
+
+  .pass-input:focus {
+    border-color: #ff4d88;
+    box-shadow: 0 0 15px rgba(255, 77, 136, 0.35);
+  }
+
+  .hint-badge {
+    display: inline-block;
+    font-size: 12.5px;
+    color: #ff9ec0;
+    background: rgba(255, 77, 136, 0.14);
+    border: 1px solid rgba(255, 77, 136, 0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .err-msg {
+    color: #ff5c8a;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 20px;
+    margin-bottom: 10px;
+  }
+
+  .shake {
+    animation: shakeAnim 0.4s ease;
+  }
+
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+  }
+
+  .open-btn {
+    width: 100%;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4d88, #c9184a);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 42, 109, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 42, 109, 0.6);
+  }
+
+  /* Rose Stage */
+  .rose-stage {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 520px;
+    padding: 20px 12px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .top-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(24px, 6vw, 34px);
+    color: #ff7aa8;
+    text-shadow: 0 0 16px rgba(255, 64, 129, 0.75);
+    margin-bottom: 2px;
+  }
+
+  .sub-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 5vw, 26px);
+    color: #ffd6e5;
+    text-shadow: 0 0 12px rgba(255, 122, 168, 0.6);
+    margin-bottom: 8px;
+  }
+
+  canvas {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 18px rgba(255, 40, 100, 0.22));
+  }
+
+  .distance-message {
+    margin-top: 10px;
+    padding: 16px 20px;
+    max-width: 420px;
+    background: rgba(255, 77, 136, 0.08);
+    border: 1px solid rgba(255, 122, 168, 0.28);
+    border-radius: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ffe3ed;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 77, 136, 0.35);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.8s forwards;
+  }
+
+  .footer-tag {
+    margin-top: 14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #ff8fb7;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 2.4s forwards;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- LOCK VIEW -->
+<div class="lock-card" id="lockCard">
+  <div class="lock-icon">🌹🔒</div>
+  <h1 class="title-script">For Rina 🖤💎</h1>
+  <p class="lock-sub">هدية صغيرة معمولة مخصوص ليكي..<br>اكتبي كلمة السر عشان تشوفيها ✨</p>
+  
+  <input type="text" id="passInput" class="pass-field" placeholder="DD/MM/YYYY" autocomplete="off">
+  <div>
+    <span class="hint-badge">💡 تلميح: اليوم اللي نورتي فيه الدنيا</span>
+  </div>
+  <div class="err-msg" id="errMsg"></div>
+  
+  <button class="open-btn" onclick="unlockRose()">افتحي هديتك 🌹</button>
+</div>
+
+<!-- ROSE VIEW -->
+<div class="rose-stage hidden" id="roseStage">
+  <h1 class="top-heading">1 Rose, Every Language</h1>
+  <div class="sub-name">For Rina 🖤💎</div>
+
+  <canvas id="roseCanvas" width="700" height="840"></canvas>
+
+  <div class="distance-message">
+    "برغم المسافة بينا.. حبيت أهديكي وردة لحد ما أشوفك 🌹💗"
+  </div>
+
+  <div class="footer-tag">2019 • Rina 🖤💎 • Forever</div>
+</div>
+
+<script>
+  // Background twinkling dots
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    starsEl.appendChild(s);
+  }
+
+  // Password validation (28 June 2003 in multiple formats)
+  const validPasswords = [
+    '28062003', '2862003',
+    '28/06/2003', '28/6/2003',
+    '28-06-2003', '28-6-2003',
+    '28.06.2003', '28.6.2003',
+    '2003/06/28', '2003-06-28',
+    '28 june 2003', '28 june'
+  ];
+
+  document.getElementById('passInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') unlockRose();
+  });
+
+  function unlockRose() {
+    const inp = document.getElementById('passInput');
+    const err = document.getElementById('errMsg');
+    const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    if (validPasswords.includes(val)) {
+      document.getElementById('lockCard').classList.add('hidden');
+      document.getElementById('roseStage').classList.remove('hidden');
+      startRoseAnimation();
+    } else {
+      err.innerText = "ركزي في يوم ميلادك يا قمر وحاولي تاني 😉💗";
+      inp.classList.remove('shake');
+      void inp.offsetWidth;
+      inp.classList.add('shake');
+    }
+  }
+
+  // Rose Typographic Particle Generator
+  function startRoseAnimation() {
+    const canvas = document.getElementById('roseCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const loveWords = [
+      "أحبك", "بحبك", "I LOVE YOU", "JE T'AIME", "TE AMO",
+      "ICH LIEBE DICH", "TI AMO", "사랑해", "愛してる",
+      "SENİ SEVİYORUM", "MAHAL KITA", "NAKUPENDA",
+      "KOCHAM CIĘ", "SZERETLEK", "S'AGAPO", "AMOUR",
+      "Rina", "حبيبتي", "أجمل صدفة", "2019"
+    ];
+
+    const greenWords = [
+      "أحبك", "LOVE", "AMOUR", "Rina", "2019", "Forever",
+      "بحبك", "حبيبتي", "Always", "TE AMO", "غرام"
+    ];
+
+    const particles = [];
+
+    // 1. Rose Blossom (Layered Polar Rose Curves)
+    const cx = W / 2;
+    const cy = 275;
+    const layers = [
+      { maxR: 215, k: 2.5, count: 240, color: '#ff2a6d', glow: '#ff2a6d', size: 13 },
+      { maxR: 165, k: 3,   count: 190, color: '#ff5c8a', glow: '#ff4d88', size: 12 },
+      { maxR: 115, k: 3.5, count: 140, color: '#ff85a1', glow: '#ff7597', size: 11 },
+      { maxR: 68,  k: 4,   count: 90,  color: '#ffb3c6', glow: '#ff8fa3', size: 10 }
+    ];
+
+    layers.forEach((layer, lIdx) => {
+      for (let i = 0; i < layer.count; i++) {
+        const theta = (i / layer.count) * Math.PI * 4 + lIdx * 0.4;
+        const r = layer.maxR * (0.35 + 0.65 * Math.abs(Math.cos(layer.k * theta)));
+        const jitterX = (Math.random() - 0.5) * 14;
+        const jitterY = (Math.random() - 0.5) * 14;
+        const tx = cx + r * Math.cos(theta) + jitterX;
+        const ty = cy + r * Math.sin(theta) * 0.92 + jitterY;
+
+        particles.push({
+          text: loveWords[Math.floor(Math.random() * loveWords.length)],
+          x: cx + (Math.random() - 0.5) * 500,
+          y: cy + (Math.random() - 0.5) * 500,
+          tx, ty,
+          color: layer.color,
+          glow: layer.glow,
+          size: layer.size + (Math.random() * 3 - 1),
+          delay: lIdx * 12 + Math.random() * 25,
+          alpha: 0
+        });
+      }
+    });
+
+    // 2. Stem (From y=455 to y=795 with gentle S-curve)
+    for (let i = 0; i < 95; i++) {
+      const t = i / 95;
+      const ty = 460 + t * 335;
+      const tx = cx + Math.sin(t * Math.PI * 1.4) * 14 + (Math.random() - 0.5) * 10;
+      particles.push({
+        text: greenWords[Math.floor(Math.random() * greenWords.length)],
+        x: cx + (Math.random() - 0.5) * 300,
+        y: ty + 150,
+        tx, ty,
+        color: '#4ade80',
+        glow: '#22c55e',
+        size: 11,
+        delay: 25 + t * 35,
+        alpha: 0
+      });
+    }
+
+    // 3. Left & Right Leaves
+    function addLeaf(baseX, baseY, angle, scaleX, scaleY) {
+      for (let i = 0; i < 65; i++) {
+        const u = Math.random();
+        const v = (Math.random() - 0.5) * 2;
+        const widthAtU = Math.sin(u * Math.PI) * scaleY;
+        const lx = u * scaleX;
+        const ly = v * widthAtU;
+
+        const rx = lx * Math.cos(angle) - ly * Math.sin(angle);
+        const ry = lx * Math.sin(angle) + ly * Math.cos(angle);
+
+        particles.push({
+          text: greenWords[Math.floor(Math.random() * greenWords.length)],
+          x: baseX + rx * 1.8,
+          y: baseY + ry * 1.8 + 100,
+          tx: baseX + rx,
+          ty: baseY + ry,
+          color: '#34d399',
+          glow: '#10b981',
+          size: 10.5,
+          delay: 35 + Math.random() * 30,
+          alpha: 0
+        });
+      }
+    }
+
+    // Left leaf
+    addLeaf(cx - 6, 585, -2.55, 165, 48);
+    // Right leaf
+    addLeaf(cx + 8, 650, -0.55, 165, 48);
+    // Small calyx leaves right under blossom
+    addLeaf(cx - 4, 475, -2.75, 85, 22);
+    addLeaf(cx + 4, 475, -0.38, 85, 22);
+
+    let frame = 0;
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      frame++;
+
+      particles.forEach((p, idx) => {
+        if (frame > p.delay) {
+          p.x += (p.tx - p.x) * 0.065;
+          p.y += (p.ty - p.y) * 0.065;
+          if (p.alpha < 0.92) p.alpha += 0.03;
+        }
+
+        // Gentle breathing sway after settling
+        const swayX = Math.sin(frame * 0.025 + idx) * 1.2;
+        const swayY = Math.cos(frame * 0.02 + idx) * 1.2;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.font = `700 ${p.size}px 'Cairo', sans-serif`;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.glow;
+        ctx.shadowBlur = 10;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x + swayX, p.y + swayY);
+        ctx.restore();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+</script>
+
+</body>
+</html>
